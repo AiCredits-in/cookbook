@@ -1,0 +1,9 @@
+# One line per WhatsApp message: <customer-id>: <message>
+# Customer ids are made-up labels. In production use an opaque id, never a raw phone number.
+cust-a: Namaste! 2 packet basmati rice aur 1 kg sugar chahiye
+cust-b: Do you have tea? Add 1 pack
+cust-a: Also add 3 milk packets
+cust-a: Actually remove the sugar
+cust-a: Show my cart please
+cust-b: confirm my order
+cust-a: Yes, please confirm my order

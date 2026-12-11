@@ -2,6 +2,8 @@
 
 ## 1. WhatsApp Order-Taking Bot For A Kirana Store
 
+**Full Recipe:** [recipes/whatsapp-kirana-order-bot](recipes/whatsapp-kirana-order-bot)
+
 **Problem Statement:** Build a chat assistant that collects grocery orders, confirms quantities, and prepares a clean order summary for the shopkeeper.
 
 **What You'll Learn:** Function calling, conversation state, and per-customer cost control.
@@ -11,6 +13,8 @@
 **Why AICredits Helps Here:** Per-key budget caps can help keep each customer or bot deployment under control.
 
 ## 2. UPI Expense Categorizer
+
+**Full Recipe:** [recipes/upi-expense-categorizer](recipes/upi-expense-categorizer)
 
 **Problem Statement:** Parse bank SMS messages or statement rows into categories such as food, rent, travel, utilities, and shopping.
 
@@ -44,6 +48,8 @@
 
 ## 5. College Notes RAG Bot
 
+**Full Recipe:** [recipes/college-notes-rag-bot](recipes/college-notes-rag-bot)
+
 **Problem Statement:** Let students ask questions over class notes and receive answers with citations back to the source notes.
 
 **What You'll Learn:** Chunking, vector search, and citation.
@@ -73,6 +79,8 @@
 **Why AICredits Helps Here:** Per-key budgets can limit spend per support queue or experiment.
 
 ## 8. AI Code-Review GitHub Action On A Budget
+
+**Full Recipe:** [recipes/ai-code-review-github-action](recipes/ai-code-review-github-action)
 
 **Problem Statement:** Review pull requests automatically and comment only on high-confidence issues to control API usage.
 

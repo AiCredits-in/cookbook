@@ -37,10 +37,18 @@ python match_resume.py --resume sample_resume.txt --jd sample_jd.txt
 
 Current full recipes:
 
-- [Resume JD Matcher](recipes/resume-jd-matcher/README.md)
-- [Exam MCQ Generator](recipes/exam-mcq-generator/README.md)
-- [Model Eval Harness](recipes/model-eval-harness/README.md)
-- [Compatibility Smoke Test](recipes/compat-smoke/README.md)
+| Recipe | What it shows | Level |
+|---|---|---|
+| [Resume JD Matcher](recipes/resume-jd-matcher/README.md) | Evidence-backed resume vs job description scoring | Beginner |
+| [Exam MCQ Generator](recipes/exam-mcq-generator/README.md) | JSON-mode question generation and answer evaluation | Beginner |
+| [Model Eval Harness](recipes/model-eval-harness/README.md) | Compare latency, tokens and cost across models | Intermediate |
+| [Compatibility Smoke Test](recipes/compat-smoke/README.md) | One script that checks the gateway the way your SDK or tool would use it: model discovery, chat, streaming, structured JSON, tool calls | Intermediate |
+| [WhatsApp Kirana Order Bot](recipes/whatsapp-kirana-order-bot/README.md) | Function calling, conversation state, structured order summary, per-customer budget limits | Intermediate |
+| [UPI Expense Categorizer](recipes/upi-expense-categorizer/README.md) | Bank/UPI SMS to categorised JSON with a cheap model | Beginner |
+| [College Notes RAG Bot](recipes/college-notes-rag-bot/README.md) | Chunking, embeddings, cosine retrieval, answers with citations | Intermediate |
+| [AI Code Review GitHub Action](recipes/ai-code-review-github-action/README.md) | PR reviewer with a diff-size cap and a per-run INR budget guard | Intermediate |
+
+The WhatsApp, UPI, notes and code-review recipes include offline tests that need no API key. Run them all with `scripts/run_recipe_tests.sh`.
 
 More ideas are listed in [PROJECT_IDEAS.md](PROJECT_IDEAS.md).
 
