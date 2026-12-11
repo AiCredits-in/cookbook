@@ -9,7 +9,7 @@ from dotenv import load_dotenv
 from openai import OpenAI
 
 
-DEFAULT_MODEL = "openai/gpt-4o-mini"
+DEFAULT_MODEL = "openai/gpt-6-luna"
 
 
 def read_text(path: Path) -> str:

@@ -11,7 +11,7 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="openai/gpt-4o-mini",  # or anthropic/claude-3-5-haiku, google/gemini-2.0-flash, deepseek/deepseek-chat, etc.
+    model="openai/gpt-6-luna",  # or anthropic/claude-haiku-5.5, google/gemini-3.8-flash, deepseek/deepseek-v4.1-flash, etc.
     messages=[{"role": "user", "content": "Hello!"}],
 )
 print(response.choices[0].message.content)
@@ -41,7 +41,7 @@ python match_resume.py --resume sample_resume.txt --jd sample_jd.txt
 Optional model override:
 
 ```bash
-python match_resume.py --model anthropic/claude-3-5-haiku
+python match_resume.py --model anthropic/claude-haiku-5.5
 ```
 
 ## Example Output
@@ -73,4 +73,4 @@ python match_resume.py --model anthropic/claude-3-5-haiku
 
 ## Cost To Run This Demo
 
-For the included sample files, expect roughly 1,500-2,500 input tokens and a few hundred output tokens. A reasonable demo estimate on a gpt-4o-mini-class model is ~₹0.10-₹0.50, but exact prices change. Check https://aicredits.in/pricing before estimating real usage.
+For the included sample files, expect roughly 1,500-2,500 input tokens and a few hundred output tokens. A reasonable demo estimate on a gpt-6-luna-class model is ~₹0.10-₹0.50, but exact prices change. Check https://aicredits.in/pricing before estimating real usage.

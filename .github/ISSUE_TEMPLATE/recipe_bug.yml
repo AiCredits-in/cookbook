@@ -16,6 +16,7 @@ body:
         - resume-jd-matcher
         - exam-mcq-generator
         - model-eval-harness
+        - compat-smoke
         - Other or not recipe-specific
     validations:
       required: true

@@ -1,7 +1,9 @@
 import argparse
+import json
 import os
 import sys
 import time
+import urllib.request
 from dataclasses import dataclass
 from typing import Iterable
 
@@ -10,19 +12,41 @@ from openai import OpenAI
 
 
 DEFAULT_MODELS = [
-    "openai/gpt-4o-mini",
-    "anthropic/claude-3-5-haiku",
-    "deepseek/deepseek-chat",
-    "google/gemini-2.0-flash",
+    "openai/gpt-6-luna",
+    "anthropic/claude-haiku-5.5",
+    "deepseek/deepseek-v4.1-flash",
+    "google/gemini-3.8-flash",
 ]
 
-# Demo-only approximate INR per 1M tokens. Check https://aicredits.in/pricing for real prices.
-APPROX_PRICING_INR_PER_1M = {
-    "openai/gpt-4o-mini": {"input": 13.0, "output": 50.0},
-    "anthropic/claude-3-5-haiku": {"input": 70.0, "output": 330.0},
-    "deepseek/deepseek-chat": {"input": 25.0, "output": 95.0},
-    "google/gemini-2.0-flash": {"input": 10.0, "output": 40.0},
-}
+CATALOGUE_URL = "https://api.aicredits.in/api/models"
+
+# INR per 1M tokens, filled from the live catalogue at startup. Empty when offline:
+# cost then shows as n/a. See https://aicredits.in/pricing for current prices.
+APPROX_PRICING_INR_PER_1M: dict[str, dict[str, float]] = {}
+
+
+def parse_catalogue_pricing(payload) -> dict[str, dict[str, float]]:
+    models = payload if isinstance(payload, list) else (payload or {}).get("data", [])
+    pricing: dict[str, dict[str, float]] = {}
+    for item in models:
+        try:
+            inp = item["input_cost_per_token_inr"]
+            out = item["output_cost_per_token_inr"]
+            if inp is None or out is None:
+                continue
+            pricing[item["id"]] = {"input": float(inp) * 1_000_000, "output": float(out) * 1_000_000}
+        except (KeyError, TypeError, ValueError):
+            continue
+    return pricing
+
+
+def fetch_live_pricing(url: str = CATALOGUE_URL, timeout: float = 10.0) -> dict[str, dict[str, float]]:
+    try:
+        with urllib.request.urlopen(url, timeout=timeout) as resp:
+            return parse_catalogue_pricing(json.loads(resp.read().decode()))
+    except Exception as exc:
+        print(f"Could not fetch live pricing ({exc}); costs will show as n/a.", file=sys.stderr)
+        return {}
 
 
 @dataclass
@@ -137,9 +161,9 @@ def print_winners(results: list[ModelResult]) -> None:
     print("\nSummary")
     print(f"- Fastest: {fastest.model} ({fastest.latency_seconds:.2f}s)")
     if cheapest:
-        print(f"- Cheapest by approximate table: {cheapest.model} ({format_money(cheapest.approx_cost_inr)})")
+        print(f"- Cheapest by live catalogue price: {cheapest.model} ({format_money(cheapest.approx_cost_inr)})")
     else:
-        print("- Cheapest by approximate table: n/a")
+        print("- Cheapest by live catalogue price: n/a")
     print(f"- Longest output: {longest.model} ({len(longest.output)} chars)")
 
 
@@ -162,6 +186,8 @@ def main() -> int:
     if not api_key:
         print("Missing AICREDITS_API_KEY. Copy .env.example to .env and add your key.", file=sys.stderr)
         return 2
+
+    APPROX_PRICING_INR_PER_1M.update(fetch_live_pricing())
 
     client = OpenAI(
         base_url="https://api.aicredits.in/v1",

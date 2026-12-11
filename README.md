@@ -2,7 +2,7 @@
 
 Runnable example projects for students and new AI engineers building with an OpenAI-compatible LLM gateway in India.
 
-AICredits is an LLM Gateway & Credit System at https://aicredits.in. It sits between your app and providers such as OpenAI, Anthropic, Google Gemini, DeepSeek, Mistral, xAI, and 300+ total models. You call one OpenAI-compatible API endpoint, prepaid credits are bought in INR via UPI/Razorpay, and wallet credits are FIFO-consumed with 1 year validity. No international credit card is needed.
+AICredits is an LLM Gateway & Credit System at https://aicredits.in. It sits between your app and providers such as OpenAI, Anthropic, Google Gemini, DeepSeek, Mistral, xAI, and 400+ total models. You call one OpenAI-compatible API endpoint, prepaid credits are bought in INR via UPI/Razorpay, and wallet credits are FIFO-consumed with 1 year validity. No international credit card is needed.
 
 ## Why This Exists
 
@@ -40,6 +40,7 @@ Current full recipes:
 - [Resume JD Matcher](recipes/resume-jd-matcher/README.md)
 - [Exam MCQ Generator](recipes/exam-mcq-generator/README.md)
 - [Model Eval Harness](recipes/model-eval-harness/README.md)
+- [Compatibility Smoke Test](recipes/compat-smoke/README.md)
 
 More ideas are listed in [PROJECT_IDEAS.md](PROJECT_IDEAS.md).
 

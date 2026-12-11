@@ -17,4 +17,4 @@
 - [ ] Sample data is made up or public-domain.
 - [ ] Cost notes are a rough range and point to <https://aicredits.in/pricing>.
 - [ ] This pull request is focused on one recipe or one fix.
-- [ ] I read [CONTRIBUTING.md](../CONTRIBUTING.md).
+- [ ] I read [CONTRIBUTING.md](https://github.com/AiCredits-in/cookbook/blob/main/CONTRIBUTING.md).

@@ -11,7 +11,7 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="openai/gpt-4o-mini",  # or anthropic/claude-3-5-haiku, google/gemini-2.0-flash, deepseek/deepseek-chat, etc.
+    model="openai/gpt-6-luna",  # or anthropic/claude-haiku-5.5, google/gemini-3.8-flash, deepseek/deepseek-v4.1-flash, etc.
     messages=[{"role": "user", "content": "Hello!"}],
 )
 print(response.choices[0].message.content)
@@ -43,7 +43,7 @@ Custom prompt and model list:
 ```bash
 python evaluate_models.py \
   --prompt "Summarize this refund policy for a confused customer." \
-  --models openai/gpt-4o-mini deepseek/deepseek-chat google/gemini-2.0-flash
+  --models openai/gpt-6-luna deepseek/deepseek-v4.1-flash google/gemini-3.8-flash
 ```
 
 ## Example Output
@@ -51,14 +51,14 @@ python evaluate_models.py \
 ```text
 model                       latency_s  prompt  completion  total  approx_cost  output_chars  status
 --------------------------  ---------  ------  ----------  -----  -----------  ------------  ------
-openai/gpt-4o-mini          1.12       34      118         152    ₹0.0063      612           ok
-deepseek/deepseek-chat      1.45       34      126         160    ₹0.0128      688           ok
-google/gemini-2.0-flash     0.94       34      101         135    ₹0.0044      540           ok
+openai/gpt-6-luna          1.12       34      118         152    ₹0.0063      612           ok
+deepseek/deepseek-v4.1-flash      1.45       34      126         160    ₹0.0128      688           ok
+google/gemini-3.8-flash     0.94       34      101         135    ₹0.0044      540           ok
 
 Summary
-- Fastest: google/gemini-2.0-flash (0.94s)
-- Cheapest by approximate table: google/gemini-2.0-flash (₹0.0044)
-- Longest output: deepseek/deepseek-chat (688 chars)
+- Fastest: google/gemini-3.8-flash (0.94s)
+- Cheapest by live catalogue price: google/gemini-3.8-flash (₹0.0044)
+- Longest output: deepseek/deepseek-v4.1-flash (688 chars)
 ```
 
 ## Cost To Run This Demo
