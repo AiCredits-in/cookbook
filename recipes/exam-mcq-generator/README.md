@@ -11,7 +11,7 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="openai/gpt-4o-mini",  # or anthropic/claude-3-5-haiku, google/gemini-2.0-flash, deepseek/deepseek-chat, etc.
+    model="openai/gpt-6-luna",  # or anthropic/claude-haiku-5.5, google/gemini-3.8-flash, deepseek/deepseek-v4.1-flash, etc.
     messages=[{"role": "user", "content": "Hello!"}],
 )
 print(response.choices[0].message.content)
@@ -86,4 +86,4 @@ Evaluator:
 
 ## Cost To Run This Demo
 
-The generation step usually sends under 1,500 input tokens and receives around 800-1,200 output tokens for five questions. A reasonable demo estimate on a gpt-4o-mini-class model is ~₹0.10-₹0.75, while evaluation is local and free. Exact model prices change, so check https://aicredits.in/pricing before estimating real classroom usage.
+The generation step usually sends under 1,500 input tokens and receives around 800-1,200 output tokens for five questions. A reasonable demo estimate on a gpt-6-luna-class model is ~₹0.10-₹0.75, while evaluation is local and free. Exact model prices change, so check https://aicredits.in/pricing before estimating real classroom usage.

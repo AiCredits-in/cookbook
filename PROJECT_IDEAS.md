@@ -66,7 +66,7 @@
 
 **Suggested Difficulty:** Intermediate
 
-**Why AICredits Helps Here:** 300+ models give you options for quality, latency, and cost comparison.
+**Why AICredits Helps Here:** 400+ models give you options for quality, latency, and cost comparison.
 
 ## 7. Customer-Support Autoresponder With Human Handoff
 

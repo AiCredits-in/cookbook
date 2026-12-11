@@ -2,7 +2,7 @@
 
 Runnable example projects for students and new AI engineers building with an OpenAI-compatible LLM gateway in India.
 
-AICredits is an LLM Gateway & Credit System at https://aicredits.in. It sits between your app and providers such as OpenAI, Anthropic, Google Gemini, DeepSeek, Mistral, xAI, and 300+ total models. You call one OpenAI-compatible API endpoint, prepaid credits are bought in INR via UPI/Razorpay, and wallet credits are FIFO-consumed with 1 year validity. No international credit card is needed.
+AICredits is an LLM Gateway & Credit System at https://aicredits.in. It sits between your app and providers such as OpenAI, Anthropic, Google Gemini, DeepSeek, Mistral, xAI, and 400+ total models. You call one OpenAI-compatible API endpoint, prepaid credits are bought in INR via UPI/Razorpay, and wallet credits are FIFO-consumed with 1 year validity. No international credit card is needed.
 
 ## Why This Exists
 
@@ -42,6 +42,7 @@ Current full recipes:
 | [Resume JD Matcher](recipes/resume-jd-matcher/README.md) | Evidence-backed resume vs job description scoring | Beginner |
 | [Exam MCQ Generator](recipes/exam-mcq-generator/README.md) | JSON-mode question generation and answer evaluation | Beginner |
 | [Model Eval Harness](recipes/model-eval-harness/README.md) | Compare latency, tokens and cost across models | Intermediate |
+| [Compatibility Smoke Test](recipes/compat-smoke/README.md) | Runs the same requests against several models to check API compatibility | Beginner |
 | [WhatsApp Kirana Order Bot](recipes/whatsapp-kirana-order-bot/README.md) | Function calling, conversation state, structured order summary, per-customer budget limits | Intermediate |
 | [UPI Expense Categorizer](recipes/upi-expense-categorizer/README.md) | Bank/UPI SMS to categorised JSON with a cheap model | Beginner |
 | [College Notes RAG Bot](recipes/college-notes-rag-bot/README.md) | Chunking, embeddings, cosine retrieval, answers with citations | Intermediate |
