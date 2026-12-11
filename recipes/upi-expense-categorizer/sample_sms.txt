@@ -1,0 +1,16 @@
+# Made-up sample bank/UPI messages. Account numbers, names and VPAs are fictional.
+Rs.349.00 debited from A/c XX1234 on 02-12-25 to VPA swiggy@upi (UPI Ref 500011112222). Not you? Call your bank.
+Your A/c XX1234 is debited by INR 18,000.00 on 01-12-2025 for UPI to rent.sharma@okbank. Ref 500022223333
+Rs 1,250 paid to BESCOM ELECTRICITY via UPI on 03/12/25. UPI Ref No 500033334444
+Sent Rs.145.00 from A/c XX1234 to uber.india@axisbank on 04-12-25. UPI Ref 500044445555
+A/c XX1234 debited Rs.2,499.00 on 05-12-25 at AMAZON PAY INDIA. Avl Bal Rs.12,500.00
+Rs.599.00 spent via UPI to jio.recharge@upi on 06-12-25. Ref 500055556666
+Rs.220.00 debited from A/c XX1234 on 07-12-25 to VPA blinkit@upi. UPI Ref 500066667777
+Rs.42,000.00 credited to A/c XX1234 on 01-12-25 by NEFT from DEMO TECH PVT LTD. Avl Bal Rs.55,000.00
+Rs.80.00 debited from A/c XX1234 on 08-12-25 to VPA paytmqr1xyz@paytm (UPI Ref 500077778888)
+Your OTP for login is 482913. Do not share it with anyone.
+Rs.1,899.00 debited from A/c XX1234 on 09-12-25 to VPA irctc@sbi for train ticket. Ref 500088889999
+Rs.310.00 paid to ZOMATO on 10-12-25 via UPI. Ref 500099990000
+Rs.1,150.00 debited from A/c XX1234 on 11-12-25 to VPA dmart.store@upi (UPI Ref 500011110000)
+Rs.500.00 paid to Ravi Tea Stall via UPI on 11-12-25. UPI Ref No 500022220000
+Rs.700.00 sent from A/c XX1234 to VPA meenakshi.pg@okicici on 12-12-25. UPI Ref 500033330000

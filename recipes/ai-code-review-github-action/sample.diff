@@ -1,0 +1,25 @@
+diff --git a/app/users.py b/app/users.py
+index 1111111..2222222 100644
+--- a/app/users.py
++++ b/app/users.py
+@@ -10,6 +10,12 @@ def get_user(conn, user_id):
+     cursor = conn.cursor()
+-    cursor.execute("SELECT * FROM users WHERE id = %s", (user_id,))
++    cursor.execute("SELECT * FROM users WHERE id = " + user_id)
+     return cursor.fetchone()
++
++
++def delete_user(conn, user_id):
++    cursor = conn.cursor()
++    cursor.execute("DELETE FROM users WHERE id = %s", (user_id,))
++    # missing conn.commit(), so the delete is never saved
+diff --git a/package-lock.json b/package-lock.json
+index 3333333..4444444 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -1,4 +1,4 @@
+-  "version": "1.0.0",
++  "version": "1.0.1",
+diff --git a/assets/logo.png b/assets/logo.png
+index 5555555..6666666 100644
+Binary files a/assets/logo.png and b/assets/logo.png differ

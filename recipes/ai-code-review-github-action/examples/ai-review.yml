@@ -1,0 +1,62 @@
+# Copy this file to .github/workflows/ai-review.yml in YOUR repository, and copy review_pr.py
+# to .github/scripts/review_pr.py. It does nothing in the cookbook repo because it lives in examples/.
+#
+# One-time setup in your repo (Settings -> Secrets and variables -> Actions):
+#   Secret   AICREDITS_API_KEY         a DEDICATED key for CI, with a budget cap set in the AICredits dashboard
+#   Variable INPUT_PRICE_INR_PER_1M    from https://aicredits.in/price-index for your chosen model
+#   Variable OUTPUT_PRICE_INR_PER_1M   same
+#   Variable REVIEW_BUDGET_INR         optional, per-run cap in INR (defaults to 2 below)
+name: AI code review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: ai-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    # Pull requests from forks do not receive secrets, so skip them instead of failing.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install "openai>=1.0.0" "python-dotenv>=1.0.0"
+
+      - name: Build the diff
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: git diff --no-color "origin/${BASE_REF}...${HEAD_SHA}" > pr.diff
+
+      - name: Review within budget
+        env:
+          AICREDITS_API_KEY: ${{ secrets.AICREDITS_API_KEY }}
+          INPUT_PRICE_INR_PER_1M: ${{ vars.INPUT_PRICE_INR_PER_1M }}
+          OUTPUT_PRICE_INR_PER_1M: ${{ vars.OUTPUT_PRICE_INR_PER_1M }}
+          REVIEW_BUDGET_INR: ${{ vars.REVIEW_BUDGET_INR || '2' }}
+          MAX_DIFF_BYTES: "60000"
+        run: python .github/scripts/review_pr.py --diff-file pr.diff --out review.md
+
+      - name: Post or update the comment
+        # Runs only if the review step succeeded and wrote review.md.
+        if: hashFiles('review.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: gh pr comment "$PR_NUMBER" --edit-last --create-if-none --body-file review.md

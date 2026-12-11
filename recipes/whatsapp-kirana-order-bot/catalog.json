@@ -1,0 +1,13 @@
+{
+  "store_name": "Sharma General Store (demo)",
+  "items": [
+    {"sku": "rice_basmati_1kg", "name": "Basmati Rice", "unit": "1 kg pack", "price_inr": 120},
+    {"sku": "atta_5kg", "name": "Wheat Atta", "unit": "5 kg bag", "price_inr": 245},
+    {"sku": "toor_dal_1kg", "name": "Toor Dal", "unit": "1 kg pack", "price_inr": 165},
+    {"sku": "sugar_1kg", "name": "Sugar", "unit": "1 kg pack", "price_inr": 48},
+    {"sku": "tea_250g", "name": "Tea Powder", "unit": "250 g pack", "price_inr": 110},
+    {"sku": "milk_500ml", "name": "Toned Milk", "unit": "500 ml packet", "price_inr": 30},
+    {"sku": "mustard_oil_1l", "name": "Mustard Oil", "unit": "1 litre bottle", "price_inr": 175},
+    {"sku": "biscuits_parle", "name": "Glucose Biscuits", "unit": "1 packet", "price_inr": 10}
+  ]
+}
