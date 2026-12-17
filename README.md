@@ -21,6 +21,10 @@ AICREDITS_API_KEY=sk-...
 
 Read the full docs at https://aicredits.in/docs.
 
+## Interactive Course & Colab Notebooks
+
+Start the [text-first AI API course](https://aicredits.in/learn). Run the [four Colab notebooks](course/README.md) in your browser and track all nine modules with the [course checklist](course/CHECKLIST.md).
+
 ## Run A Recipe
 
 Each recipe is a standalone Python 3.10+ project:
