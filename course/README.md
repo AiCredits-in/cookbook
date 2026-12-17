@@ -23,8 +23,10 @@ Estimates cover one pass with the sample inputs. Longer replies, retries and exe
 ## Google Colab
 
 1. Fund your wallet and [create an API key](https://aicredits.in/dashboard/keys).
-2. Open a notebook above. In the left sidebar, select the key icon for **Secrets**.
-3. Add `AICREDITS_API_KEY`, paste the key as its value and switch on **Notebook access** for this notebook.
+2. Open any notebook above.
+3. Add your key using **either** method:
+   - **Colab Secrets (recommended):** click the **key icon (`🔑` Secrets)** in the **left sidebar** → click **+ Add new secret** → set **Name** to `AICREDITS_API_KEY`, paste your key as **Value**, and toggle **Notebook access** ON.
+   - **Quick one-time test:** just run the setup cell and paste your key into the hidden prompt (or uncomment the `os.environ["AICREDITS_API_KEY"]` line in the setup cell for a quick test, then comment it back out before sharing).
 4. Run the cells from top to bottom. Save a copy in Drive to keep your exercises.
 
 ## Local Jupyter
